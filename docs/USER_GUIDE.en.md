@@ -1,6 +1,6 @@
 # HL-Spot — User guide
 
-Version 1.2.1
+Version 1.2.3
 
 HL-Spot is a trading bot for **Hyperliquid**: spot and perpetual (perp) markets, several pairs,
 automatic and manual orders. It runs **on your own computer** (Windows, Linux or Docker) and you
@@ -58,7 +58,7 @@ intact.
 
 ### Windows
 
-1. Unzip `HL-Spot-1.2.1-prod-windows-x64.zip`.
+1. Unzip `HL-Spot-1.2.3-prod-windows-x64.zip`.
 2. In the unzipped folder, run **`HL-Spot.exe`**. A console window opens: keep it open while
    the bot runs.
 3. Open **http://localhost:60000** in your browser.
@@ -66,8 +66,8 @@ intact.
 ### Linux (Ubuntu 22.04, 24.04, 26.04, Debian 12 or newer)
 
 ```
-unzip HL-Spot-1.2.1-prod-linux-x64.zip
-cd HL-Spot-1.2.1-prod-linux-x64
+unzip HL-Spot-1.2.3-prod-linux-x64.zip
+cd HL-Spot-1.2.3-prod-linux-x64
 ./hl-spot
 ```
 
@@ -76,9 +76,9 @@ Then open **http://localhost:60000** in your browser.
 ### Docker
 
 ```
-docker load -i HL-Spot-1.2.1-prod-docker-x64.tar.gz
+docker load -i HL-Spot-1.2.3-prod-docker-x64.tar.gz
 docker run -d --name hl-spot --restart unless-stopped -p 60000:60000 \
-       -e TZ=Europe/Paris -v hl-spot-data:/data hl-spot:1.2.1
+       -e TZ=Europe/Paris -v hl-spot-data:/data hl-spot:1.2.3
 ```
 
 - `-p 60000:60000` is required to reach the web page.
@@ -478,6 +478,8 @@ normally. These actions cannot be undone.
 
 **Market state** of the pair of the active tab (BULL, BEAR or RANGE and trend): shown in the **Price** panel, under the price.
 
+**📈 Charts** button (row of filters, above the table of cycles): opens over the page the chart of the pair of the active tab. It shows the candles over **1 h**, **24 h**, **7 d** or **30 d** (24 h when first opened), the moving averages **MA4**, **MA8** and **MA12** computed like the bot does (with the candle interval of the pair, **Traded pairs** page) and, as dotted lines, the prices of the current cycles: **Pending buy** and **Pending sell**. Hover a candle to read open, high, low and close; click a name in the legend to hide or show a line. The chart is read again every 60 seconds while the window is open; **Esc**, ✖ or a click beside the window closes it. Button greyed out on the **Cycles without pair** and **deleted pair** tabs.
+
 ### 6.7 Manual orders: spot sale
 
 On the **Manual orders** page, choose a spot pair then **Sell** to sell cryptos you hold (for
@@ -512,6 +514,12 @@ Each manual sale appears on the dashboard, in the tab of its pair (number **V-�
 again on Hyperliquid after each synchronization of the bot. A sale still open can be cancelled
 with the **Cancel** button (after confirmation); the part already sold stays sold. Sales made
 with version 1.0.8 are not listed.
+
+**Buy without sell price**: in **Buy** mode, the box **No target sell price (simple buy, no
+cycle)** sends a limit buy without opening a cycle. The bot does not sell the tokens bought:
+they stay in your account and can be sold here in **Sell** mode. Like a manual sale, the simple
+buy is not counted in the bot PNL; it appears on the dashboard (number **A-…**, **Manual**
+tag), its state is read again on Hyperliquid and it can be cancelled while it is open.
 
 ### 6.8 Pausing trading
 
@@ -705,7 +713,7 @@ Whatever the type, you can revoke the API wallet on Hyperliquid at any time (sec
 
 | Flux field | Value |
 |---|---|
-| Image | `olivier1246/hl-spot:1.2.1` |
+| Image | `olivier1246/hl-spot:1.2.3` |
 | Port and container port | `60000` |
 | Container data | `g:/data` (**required**) |
 | CPU | 0.2 |
@@ -784,11 +792,11 @@ sudo systemctl start hl-spot       # start
 
 - **Update**: download the new script and run it again with **the same address as for the
   installation** (public IP address or domain name of the VPS, the one used to open the web
-  page) and the new version as second parameter. Your data is kept. Example for version 1.2.1:
+  page) and the new version as second parameter. Your data is kept. Example for version 1.2.3:
 
 ```
 curl -fLO https://raw.githubusercontent.com/HL-Spot-Bot/HL-Spot-Bot/main/vps/install-linux.sh
-sudo sh install-linux.sh <public IP address or domain name> 1.2.1
+sudo sh install-linux.sh <public IP address or domain name> 1.2.3
 ```
 
 ### Docker

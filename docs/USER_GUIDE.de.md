@@ -1,6 +1,6 @@
 # HL-Spot — Benutzerhandbuch
 
-Version 1.2.1
+Version 1.2.3
 
 HL-Spot ist ein Trading-Bot für **Hyperliquid**: spot- und Perpetual-Märkte (perp), mehrere Paare,
 automatische und manuelle Orders. Er läuft **auf Ihrem eigenen Computer** (Windows, Linux oder Docker), und Sie
@@ -58,7 +58,7 @@ unbeschädigt ist.
 
 ### Windows
 
-1. Entpacken Sie `HL-Spot-1.2.1-prod-windows-x64.zip`.
+1. Entpacken Sie `HL-Spot-1.2.3-prod-windows-x64.zip`.
 2. Starten Sie im entpackten Ordner **`HL-Spot.exe`**. Ein Konsolenfenster öffnet sich: Lassen Sie es geöffnet, solange
    der Bot läuft.
 3. Öffnen Sie **http://localhost:60000** in Ihrem Browser.
@@ -66,8 +66,8 @@ unbeschädigt ist.
 ### Linux (Ubuntu 22.04, 24.04, 26.04, Debian 12 oder neuer)
 
 ```
-unzip HL-Spot-1.2.1-prod-linux-x64.zip
-cd HL-Spot-1.2.1-prod-linux-x64
+unzip HL-Spot-1.2.3-prod-linux-x64.zip
+cd HL-Spot-1.2.3-prod-linux-x64
 ./hl-spot
 ```
 
@@ -76,9 +76,9 @@ cd HL-Spot-1.2.1-prod-linux-x64
 ### Docker
 
 ```
-docker load -i HL-Spot-1.2.1-prod-docker-x64.tar.gz
+docker load -i HL-Spot-1.2.3-prod-docker-x64.tar.gz
 docker run -d --name hl-spot --restart unless-stopped -p 60000:60000 \
-       -e TZ=Europe/Paris -v hl-spot-data:/data hl-spot:1.2.1
+       -e TZ=Europe/Paris -v hl-spot-data:/data hl-spot:1.2.3
 ```
 
 - `-p 60000:60000` ist erforderlich, um die Webseite zu erreichen.
@@ -480,6 +480,8 @@ läuft normal weiter. Diese Aktionen können nicht rückgängig gemacht werden.
 
 **Marktzustand** des Paares im aktiven Tab (BULL, BEAR oder RANGE und Trend): im Bereich **Preis** unter dem Preis angezeigt.
 
+Schaltfläche **📈 Kurven** (Filterzeile, über der Zyklentabelle): öffnet über der Seite das Diagramm des Paares des aktiven Tabs. Es zeigt die Kerzen über **1 Std.**, **24 Std.**, **7 T** oder **30 T** (24 Std. beim ersten Öffnen), die gleitenden Durchschnitte **MA4**, **MA8** und **MA12**, berechnet wie vom Bot (mit dem Kerzenintervall des Paares, Seite **Gehandelte Paare**), und gestrichelt die Preise der laufenden Zyklen: **Kauf ausstehend** und **Verkauf ausstehend**. Fahren Sie über eine Kerze, um Eröffnung, Hoch, Tief und Schluss zu lesen; klicken Sie auf einen Namen in der Legende, um eine Linie aus- oder einzublenden. Das Diagramm wird alle 60 Sekunden neu gelesen, solange das Fenster offen ist; **Esc**, ✖ oder ein Klick neben das Fenster schließt es. Schaltfläche ausgegraut auf den Tabs **Zyklen ohne Paar** und **Paar gelöscht**.
+
 ### 6.7 Manuelle Orders: Spot-Verkauf
 
 Wählen Sie auf der Seite **Manuelle Orders** ein Spot-Paar und dann **Verkauf**, um Kryptos zu
@@ -516,6 +518,13 @@ Markierung **Manuell**): **offen**, **ausgeführt**, **teilweise ausgeführt** o
 gelesen. Ein noch offener Verkauf kann mit der Schaltfläche **Abbrechen** (nach Bestätigung)
 storniert werden; der bereits verkaufte Teil bleibt verkauft. Mit Version 1.0.8 getätigte
 Verkäufe werden nicht aufgeführt.
+
+**Kauf ohne Verkaufspreis**: Im Modus **Kauf** sendet das Kästchen **Ohne Ziel-Verkaufspreis
+(einfacher Kauf, ohne Zyklus)** einen Limit-Kauf, ohne einen Zyklus zu eröffnen. Der Bot
+verkauft die gekauften Token nicht: Sie bleiben auf Ihrem Konto und können hier im Modus
+**Verkauf** verkauft werden. Wie ein manueller Verkauf wird der einfache Kauf nicht im PNL des
+Bots gezählt; er erscheint im Dashboard (Nummer **A-…**, Markierung **Manuell**), sein Status
+wird auf Hyperliquid neu gelesen und er kann storniert werden, solange er offen ist.
 
 ### 6.8 Trading pausieren
 
@@ -712,7 +721,7 @@ Unabhängig vom Typ können Sie das API-Wallet jederzeit auf Hyperliquid widerru
 
 | Flux-Feld | Wert |
 |---|---|
-| Image | `olivier1246/hl-spot:1.2.1` |
+| Image | `olivier1246/hl-spot:1.2.3` |
 | Port und Container-Port | `60000` |
 | Container-Daten | `g:/data` (**erforderlich**) |
 | CPU | 0,2 |
@@ -795,11 +804,11 @@ sudo systemctl start hl-spot       # starten
 - **Update**: Laden Sie das neue Skript herunter und führen Sie es erneut aus, mit **derselben
   Adresse wie bei der Installation** (öffentliche IP-Adresse oder Domainname des VPS, über die
   die Weboberfläche geöffnet wird) und der neuen Version als zweitem Parameter. Ihre Daten
-  bleiben erhalten. Beispiel für Version 1.2.1:
+  bleiben erhalten. Beispiel für Version 1.2.3:
 
 ```
 curl -fLO https://raw.githubusercontent.com/HL-Spot-Bot/HL-Spot-Bot/main/vps/install-linux.sh
-sudo sh install-linux.sh <öffentliche IP-Adresse oder Domainname> 1.2.1
+sudo sh install-linux.sh <öffentliche IP-Adresse oder Domainname> 1.2.3
 ```
 
 ### Docker

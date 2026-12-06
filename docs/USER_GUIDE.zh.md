@@ -1,6 +1,6 @@
 # HL-Spot — 用户指南
 
-版本 1.2.1
+版本 1.2.3
 
 HL-Spot 是一款用于 **Hyperliquid** 的交易机器人：支持 spot 和永续合约（perp）市场、多个交易对、自动和手动下单。它运行**在您自己的电脑上**（Windows、Linux 或 Docker），您可以通过网页浏览器对其进行控制。
 
@@ -44,15 +44,15 @@ HL-Spot 是一款用于 **Hyperliquid** 的交易机器人：支持 spot 和永�
 
 ### Windows
 
-1. 解压 `HL-Spot-1.2.1-prod-windows-x64.zip`。
+1. 解压 `HL-Spot-1.2.3-prod-windows-x64.zip`。
 2. 在解压后的文件夹中，运行 **`HL-Spot.exe`**。会打开一个控制台窗口：在机器人运行期间请保持其打开。
 3. 在浏览器中打开 **http://localhost:60000**。
 
 ### Linux（Ubuntu 22.04、24.04、26.04、Debian 12 或更新版本）
 
 ```
-unzip HL-Spot-1.2.1-prod-linux-x64.zip
-cd HL-Spot-1.2.1-prod-linux-x64
+unzip HL-Spot-1.2.3-prod-linux-x64.zip
+cd HL-Spot-1.2.3-prod-linux-x64
 ./hl-spot
 ```
 
@@ -61,9 +61,9 @@ cd HL-Spot-1.2.1-prod-linux-x64
 ### Docker
 
 ```
-docker load -i HL-Spot-1.2.1-prod-docker-x64.tar.gz
+docker load -i HL-Spot-1.2.3-prod-docker-x64.tar.gz
 docker run -d --name hl-spot --restart unless-stopped -p 60000:60000 \
-       -e TZ=Europe/Paris -v hl-spot-data:/data hl-spot:1.2.1
+       -e TZ=Europe/Paris -v hl-spot-data:/data hl-spot:1.2.3
 ```
 
 - `-p 60000:60000` 是访问网页所必需的。
@@ -362,6 +362,8 @@ BULL、BEAR、RANGE 各一个区块：
 
 当前标签页交易对的 **市场状态**（BULL、BEAR 或 RANGE 及趋势）：显示在 **价格** 框中价格下方。
 
+**📈 图表** 按钮（筛选按钮所在行，位于周期表格上方）：在页面上方打开当前标签页交易对的图表。图表显示 **1 小时**、**24 小时**、**7 天** 或 **30 天** 的 K 线（首次打开为 24 小时），按机器人的方式计算的移动平均线 **MA4**、**MA8** 和 **MA12**（使用该交易对的 K 线周期，见 **交易中的交易对** 页面），以及以虚线表示的进行中周期的价格：**待买入** 和 **待卖出**。将鼠标悬停在 K 线上可查看开盘、最高、最低和收盘价；点击图例中的名称可隐藏或显示一条线。窗口打开期间图表每 60 秒重新读取一次；按 **Esc**、点击 ✖ 或点击窗口外部即可关闭。在 **无交易对的周期** 和 **交易对已删除** 标签页上按钮为灰色。
+
 ### 6.7 手动下单：现货卖出
 
 在 **手动下单** 页面选择一个现货交易对，然后选择 **卖出**，即可卖出您持有的加密货币（例如某个已取消周期中的加密货币）。
@@ -378,6 +380,11 @@ BULL、BEAR、RANGE 各一个区块：
 提交前会显示订单确认摘要。手动卖出是一笔 **简单订单**：不会开启周期，机器人不会跟踪它，也不计入机器人的 PNL（买入价格未知）；它会体现在仪表盘的 Hyperliquid PNL 中。尚未成交的限价单之后需在 Hyperliquid 上管理。
 
 每笔手动卖出都会显示在仪表盘中其交易对的标签页里（编号 **V-…**，带 **手动** 标记）：**挂单中**、**已成交**、**部分成交** 或 **已取消**。每次机器人同步后都会在 Hyperliquid 上重新读取其状态。仍在挂单中的卖出可通过 **取消** 按钮取消（需确认）；已卖出的部分保持已卖出。使用 1.0.8 版本提交的卖出不会列出。
+
+**不设卖出价格的买入**：在 **买入** 模式下，勾选 **不设目标卖出价格（简单买入，无周期）** 会提交一笔
+限价买单，但不开启周期。机器人不会卖出买入的代币：它们保留在您的账户中，可在此处的 **卖出**
+模式下卖出。与手动卖出一样，简单买入不计入机器人的 PNL；它显示在仪表盘中（编号 **A-…**，
+**手动** 标记），其状态会在 Hyperliquid 上重新读取，挂单期间可以取消。
 
 ### 6.8 暂停交易
 
@@ -518,7 +525,7 @@ Telegram 发送：它们仍显示在日志中（第 12 节）。
 
 | Flux 字段 | 值 |
 |---|---|
-| 镜像 | `olivier1246/hl-spot:1.2.1` |
+| 镜像 | `olivier1246/hl-spot:1.2.3` |
 | 端口和容器端口 | `60000` |
 | 容器数据 | `g:/data`（**必填**） |
 | CPU | 0.2 |
@@ -575,11 +582,11 @@ sudo systemctl stop hl-spot        # 停止（直到机器下次启动）
 sudo systemctl start hl-spot       # 启动
 ```
 
-- **更新**：下载新脚本，使用**与安装时相同的地址**（VPS 的公网 IP 地址或域名，即打开网页时使用的地址）并以新版本号作为第二个参数再次运行。您的数据会保留。以 1.2.1 版本为例：
+- **更新**：下载新脚本，使用**与安装时相同的地址**（VPS 的公网 IP 地址或域名，即打开网页时使用的地址）并以新版本号作为第二个参数再次运行。您的数据会保留。以 1.2.3 版本为例：
 
 ```
 curl -fLO https://raw.githubusercontent.com/HL-Spot-Bot/HL-Spot-Bot/main/vps/install-linux.sh
-sudo sh install-linux.sh <公网 IP 地址或域名> 1.2.1
+sudo sh install-linux.sh <公网 IP 地址或域名> 1.2.3
 ```
 
 ### Docker
